@@ -836,6 +836,21 @@ const btnAdminInvReset =
 const btnAdminInventoryBack =
   document.getElementById("btnAdminInventoryBack");
 
+  const btnAdminRetail =
+  document.getElementById("btnAdminRetail");
+
+const adminRetailSubmenu =
+  document.getElementById("adminRetailSubmenu");
+
+const btnAdminRetailBase =
+  document.getElementById("btnAdminRetailBase");
+
+const btnAdminRetailReset =
+  document.getElementById("btnAdminRetailReset");
+
+const btnAdminRetailBack =
+  document.getElementById("btnAdminRetailBack");
+
   const btnAdminMode1 =
   document.getElementById("btnAdminMode1");
 
@@ -1111,6 +1126,53 @@ if (btnAdminInvReset) {
   });
 }
 
+  // =========================
+// ADMIN - SUBMENU RETAIL
+// =========================
+if (btnAdminRetail && adminRetailSubmenu) {
+  btnAdminRetail.addEventListener("click", () => {
+    adminRetailSubmenu.style.display =
+      "block";
+
+    btnAdminRetail.style.display =
+      "none";
+  });
+}
+
+if (btnAdminRetailBack && adminRetailSubmenu) {
+  btnAdminRetailBack.addEventListener("click", () => {
+    adminRetailSubmenu.style.display =
+      "none";
+
+    if (btnAdminRetail) {
+      btnAdminRetail.style.display =
+        "block";
+    }
+  });
+}
+
+// =========================
+// ADMIN - COMANDOS RETAIL
+// =========================
+if (btnAdminRetailBase) {
+  btnAdminRetailBase.addEventListener("click", () => {
+    runAdminButtonCommand(
+      btnAdminRetailBase,
+      "retail_base",
+      "Fijar base Retail"
+    );
+  });
+}
+
+if (btnAdminRetailReset) {
+  btnAdminRetailReset.addEventListener("click", () => {
+    runAdminButtonCommand(
+      btnAdminRetailReset,
+      "retail_base_reset",
+      "Reset base Retail"
+    );
+  });
+}
   
   // =========================
 // ADMIN - CAMBIAR MODO REMOTO
