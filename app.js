@@ -803,6 +803,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnAdminTare =
     document.getElementById("btnAdminTare");
 
+  const btnAdminTransport =
+  document.getElementById("btnAdminTransport");
+
+const adminTransportSubmenu =
+  document.getElementById("adminTransportSubmenu");
+
+const btnAdminTpSet =
+  document.getElementById("btnAdminTpSet");
+
+const btnAdminTpRecv =
+  document.getElementById("btnAdminTpRecv");
+
+const btnAdminTpDone =
+  document.getElementById("btnAdminTpDone");
+
+const btnAdminTransportBack =
+  document.getElementById("btnAdminTransportBack");
+
   const btnAdminMode1 =
   document.getElementById("btnAdminMode1");
 
@@ -974,6 +992,63 @@ const btnAdminMode4 =
     });
   }
 // =========================
+// ADMIN - SUBMENU TRANSPORTE
+// =========================
+if (btnAdminTransport && adminTransportSubmenu) {
+  btnAdminTransport.addEventListener("click", () => {
+    adminTransportSubmenu.style.display =
+      "block";
+
+    btnAdminTransport.style.display =
+      "none";
+  });
+}
+
+if (btnAdminTransportBack && adminTransportSubmenu) {
+  btnAdminTransportBack.addEventListener("click", () => {
+    adminTransportSubmenu.style.display =
+      "none";
+
+    if (btnAdminTransport) {
+      btnAdminTransport.style.display =
+        "block";
+    }
+  });
+}
+
+// =========================
+// ADMIN - COMANDOS TRANSPORTE
+// =========================
+if (btnAdminTpSet) {
+  btnAdminTpSet.addEventListener("click", () => {
+    runAdminButtonCommand(
+      btnAdminTpSet,
+      "tp_set",
+      "Fijar salida"
+    );
+  });
+}
+
+if (btnAdminTpRecv) {
+  btnAdminTpRecv.addEventListener("click", () => {
+    runAdminButtonCommand(
+      btnAdminTpRecv,
+      "tp_recv",
+      "Recibir"
+    );
+  });
+}
+
+if (btnAdminTpDone) {
+  btnAdminTpDone.addEventListener("click", () => {
+    runAdminButtonCommand(
+      btnAdminTpDone,
+      "tp_done",
+      "Cerrar ciclo"
+    );
+  });
+}
+  // =========================
 // ADMIN - CAMBIAR MODO REMOTO
 // Usa los mismos comandos que Android.
 // =========================
