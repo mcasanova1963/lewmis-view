@@ -1063,6 +1063,55 @@ if (btnAdminTpDone) {
     );
   });
 }
+// =========================
+// ADMIN - SUBMENU INVENTARIO
+// =========================
+if (btnAdminInventory && adminInventorySubmenu) {
+  btnAdminInventory.addEventListener("click", () => {
+    adminInventorySubmenu.style.display =
+      "block";
+
+    btnAdminInventory.style.display =
+      "none";
+  });
+}
+
+if (btnAdminInventoryBack && adminInventorySubmenu) {
+  btnAdminInventoryBack.addEventListener("click", () => {
+    adminInventorySubmenu.style.display =
+      "none";
+
+    if (btnAdminInventory) {
+      btnAdminInventory.style.display =
+        "block";
+    }
+  });
+}
+
+// =========================
+// ADMIN - COMANDOS INVENTARIO
+// =========================
+if (btnAdminInvBase) {
+  btnAdminInvBase.addEventListener("click", () => {
+    runAdminButtonCommand(
+      btnAdminInvBase,
+      "inv_base",
+      "Fijar base"
+    );
+  });
+}
+
+if (btnAdminInvReset) {
+  btnAdminInvReset.addEventListener("click", () => {
+    runAdminButtonCommand(
+      btnAdminInvReset,
+      "inv_reset",
+      "Reset base"
+    );
+  });
+}
+
+  
   // =========================
 // ADMIN - CAMBIAR MODO REMOTO
 // Usa los mismos comandos que Android.
