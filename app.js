@@ -821,6 +821,21 @@ const btnAdminTpDone =
 const btnAdminTransportBack =
   document.getElementById("btnAdminTransportBack");
 
+  const btnAdminInventory =
+  document.getElementById("btnAdminInventory");
+
+const adminInventorySubmenu =
+  document.getElementById("adminInventorySubmenu");
+
+const btnAdminInvBase =
+  document.getElementById("btnAdminInvBase");
+
+const btnAdminInvReset =
+  document.getElementById("btnAdminInvReset");
+
+const btnAdminInventoryBack =
+  document.getElementById("btnAdminInventoryBack");
+
   const btnAdminMode1 =
   document.getElementById("btnAdminMode1");
 
