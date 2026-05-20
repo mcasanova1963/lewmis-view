@@ -803,6 +803,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnAdminTare =
     document.getElementById("btnAdminTare");
 
+  const btnAdminCal =
+  document.getElementById("btnAdminCal");
+
+const adminCalSubmenu =
+  document.getElementById("adminCalSubmenu");
+
+const btnAdminCalConfirm =
+  document.getElementById("btnAdminCalConfirm");
+
+const btnAdminCalBack =
+  document.getElementById("btnAdminCalBack");
+
   const btnAdminTransport =
   document.getElementById("btnAdminTransport");
 
@@ -1021,6 +1033,48 @@ const btnAdminMode4 =
       );
     });
   }
+
+  // =========================
+// ADMIN - SUBMENU CALIBRACION
+// Calibración NO se ejecuta directo.
+// Primero muestra instrucciones.
+// =========================
+if (btnAdminCal && adminCalSubmenu) {
+  btnAdminCal.addEventListener("click", () => {
+    adminCalSubmenu.style.display =
+      "block";
+
+    btnAdminCal.style.display =
+      "none";
+  });
+}
+
+if (btnAdminCalBack && adminCalSubmenu) {
+  btnAdminCalBack.addEventListener("click", () => {
+    adminCalSubmenu.style.display =
+      "none";
+
+    if (btnAdminCal) {
+      btnAdminCal.style.display =
+        "block";
+    }
+  });
+}
+
+// =========================
+// ADMIN - CONFIRMAR CALIBRACION
+// Envía el mismo comando que Android:
+// c
+// =========================
+if (btnAdminCalConfirm) {
+  btnAdminCalConfirm.addEventListener("click", () => {
+    runAdminButtonCommand(
+      btnAdminCalConfirm,
+      "c",
+      "Confirmar calibración"
+    );
+  });
+}
 // =========================
 // ADMIN - SUBMENU TRANSPORTE
 // =========================
