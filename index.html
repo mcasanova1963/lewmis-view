@@ -72,6 +72,12 @@
       50% { opacity: 0.35; }
       100% { opacity: 1; }
     }
+
+    @media (min-width: 900px) {
+      .card.demo-wide {
+        max-width: 960px;
+      }
+    }
   </style>
 </head>
 
@@ -170,551 +176,507 @@
       <div class="value" id="battery">-</div>
 
       <!-- BOTON ADMINISTRACION -->
-<button id="btnDashboard" style="
-  width:100%;
-  padding:10px;
-  border:none;
-  border-radius:10px;
-  background:#4fc3f7;
-  color:#001018;
-  font-weight:bold;
-  margin-bottom:16px;
-">
-  Administración
-</button>
-<button id="btnDemoSideBySide" style="
-  width:100%;
-  padding:12px;
-  border:none;
-  border-radius:10px;
-  background:#ffd54f;
-  color:#001018;
-  font-weight:bold;
-  margin-top:12px;
-  font-size:16px;
-">
-  Vista demo lado a lado
-</button>
+      <button id="btnDashboard" style="
+        width:100%;
+        padding:10px;
+        border:none;
+        border-radius:10px;
+        background:#4fc3f7;
+        color:#001018;
+        font-weight:bold;
+        margin-top:18px;
+        margin-bottom:12px;
+      ">
+        Administración
+      </button>
+
       <div class="small" id="updated">Última actualización: -</div>
 
     </div>
 
     <!-- VISTA ADMINISTRACION -->
-<!-- VISTA ADMINISTRACION -->
-<div id="adminView" style="display:none;">
+    <div id="adminView" style="display:none;">
 
-  <div class="label" style="color:#4fc3f7;">
-    Administración
-  </div>
+      <div class="label" style="color:#4fc3f7;">
+        Administración
+      </div>
 
-  <button id="btnOpenDashboard" style="
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#4fc3f7;
-    color:#001018;
-    font-weight:bold;
-    margin-top:16px;
-    font-size:16px;
-  ">
-    Dashboard
-  </button>
+      <button id="btnOpenDashboard" style="
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:10px;
+        background:#4fc3f7;
+        color:#001018;
+        font-weight:bold;
+        margin-top:16px;
+        font-size:16px;
+      ">
+        Dashboard
+      </button>
 
-  <button id="btnAdminTare" style="
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#4fc3f7;
-    color:#001018;
-    font-weight:bold;
-    margin-top:12px;
-    font-size:16px;
-  ">
-    TARE
-  </button>
+      <button id="btnDemoSideBySide" style="
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:10px;
+        background:#ffd54f;
+        color:#001018;
+        font-weight:bold;
+        margin-top:12px;
+        font-size:16px;
+      ">
+        Vista demo lado a lado
+      </button>
 
-  <button id="btnAdminCal" style="
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#4fc3f7;
-    color:#001018;
-    font-weight:bold;
-    margin-top:12px;
-    font-size:16px;
-  ">
-    Calibración
-  </button>
-<!-- SUBMENU CALIBRACION -->
-<div id="adminCalSubmenu" style="
-  display:none;
-  margin-top:14px;
-  padding:12px;
-  border:1px solid #5c1f1f;
-  border-radius:12px;
-  background:#1b1111;
-">
+      <button id="btnAdminTare" style="
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:10px;
+        background:#4fc3f7;
+        color:#001018;
+        font-weight:bold;
+        margin-top:12px;
+        font-size:16px;
+      ">
+        TARE
+      </button>
 
-  <div class="label" style="color:#ff8a80; margin-top:0;">
-    Calibración
-  </div>
+      <button id="btnAdminCal" style="
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:10px;
+        background:#4fc3f7;
+        color:#001018;
+        font-weight:bold;
+        margin-top:12px;
+        font-size:16px;
+      ">
+        Calibración
+      </button>
 
-  <div style="
-    color:#ffccbc;
-    font-size:14px;
-    line-height:1.4;
-    margin-top:10px;
-  ">
-    Antes de calibrar:
-    <br>
-    1. Haga TARE con la caja vacía.
-    <br>
-    2. Coloque el peso patrón de 1012 g.
-    <br>
-    3. Espere que el peso esté estable.
-    <br>
-    4. Presione Confirmar calibración.
-  </div>
+      <!-- SUBMENU CALIBRACION -->
+      <div id="adminCalSubmenu" style="
+        display:none;
+        margin-top:14px;
+        padding:12px;
+        border:1px solid #5c1f1f;
+        border-radius:12px;
+        background:#1b1111;
+      ">
 
-  <button id="btnAdminCalConfirm" style="
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#ef5350;
-    color:white;
-    font-weight:bold;
-    margin-top:14px;
-    font-size:16px;
-  ">
-    Confirmar calibración
-  </button>
+        <div class="label" style="color:#ff8a80; margin-top:0;">
+          Calibración
+        </div>
 
-  <button id="btnAdminCalBack" style="
-    width:100%;
-    padding:10px;
-    border:none;
-    border-radius:10px;
-    background:#37474f;
-    color:white;
-    font-weight:bold;
-    margin-top:16px;
-  ">
-    Volver
-  </button>
+        <div style="
+          color:#ffccbc;
+          font-size:14px;
+          line-height:1.4;
+          margin-top:10px;
+        ">
+          Antes de calibrar:
+          <br>
+          1. Haga TARE con la caja vacía.
+          <br>
+          2. Coloque el peso patrón de 1012 g.
+          <br>
+          3. Espere que el peso esté estable.
+          <br>
+          4. Presione Confirmar calibración.
+        </div>
 
-</div>
- <button id="btnAdminMode1" style="
-  width:100%;
-  padding:12px;
-  border:none;
-  border-radius:10px;
-  background:#4fc3f7;
-  color:#001018;
-  font-weight:bold;
-  margin-top:12px;
-  font-size:16px;
-">
-  Modo Campo
-</button>
+        <button id="btnAdminCalConfirm" style="
+          width:100%;
+          padding:12px;
+          border:none;
+          border-radius:10px;
+          background:#ef5350;
+          color:white;
+          font-weight:bold;
+          margin-top:14px;
+          font-size:16px;
+        ">
+          Confirmar calibración
+        </button>
 
-<button id="btnAdminMode2" style="
-  width:100%;
-  padding:12px;
-  border:none;
-  border-radius:10px;
-  background:#4fc3f7;
-  color:#001018;
-  font-weight:bold;
-  margin-top:12px;
-  font-size:16px;
-">
-  Modo Transporte
-</button>
+        <button id="btnAdminCalBack" style="
+          width:100%;
+          padding:10px;
+          border:none;
+          border-radius:10px;
+          background:#37474f;
+          color:white;
+          font-weight:bold;
+          margin-top:16px;
+        ">
+          Volver
+        </button>
 
-<button id="btnAdminMode3" style="
-  width:100%;
-  padding:12px;
-  border:none;
-  border-radius:10px;
-  background:#4fc3f7;
-  color:#001018;
-  font-weight:bold;
-  margin-top:12px;
-  font-size:16px;
-">
-  Modo Inventario
-</button>
+      </div>
 
-<button id="btnAdminMode4" style="
-  width:100%;
-  padding:12px;
-  border:none;
-  border-radius:10px;
-  background:#4fc3f7;
-  color:#001018;
-  font-weight:bold;
-  margin-top:12px;
-  font-size:16px;
-">
-  Modo Retail
-</button>
+      <button id="btnAdminMode1" style="
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:10px;
+        background:#4fc3f7;
+        color:#001018;
+        font-weight:bold;
+        margin-top:12px;
+        font-size:16px;
+      ">
+        Modo Campo
+      </button>
 
-  <button id="btnAdminTransport" style="
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#4fc3f7;
-    color:#001018;
-    font-weight:bold;
-    margin-top:12px;
-    font-size:16px;
-  ">
-    Transporte
-  </button>
+      <button id="btnAdminMode2" style="
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:10px;
+        background:#4fc3f7;
+        color:#001018;
+        font-weight:bold;
+        margin-top:12px;
+        font-size:16px;
+      ">
+        Modo Transporte
+      </button>
 
-  <!-- SUBMENU TRANSPORTE -->
-<div id="adminTransportSubmenu" style="
-  display:none;
-  margin-top:14px;
-  padding:12px;
-  border:1px solid #263238;
-  border-radius:12px;
-  background:#0b1118;
-">
+      <button id="btnAdminMode3" style="
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:10px;
+        background:#4fc3f7;
+        color:#001018;
+        font-weight:bold;
+        margin-top:12px;
+        font-size:16px;
+      ">
+        Modo Inventario
+      </button>
 
-  <div class="label" style="color:#4fc3f7; margin-top:0;">
-    Transporte
-  </div>
+      <button id="btnAdminMode4" style="
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:10px;
+        background:#4fc3f7;
+        color:#001018;
+        font-weight:bold;
+        margin-top:12px;
+        font-size:16px;
+      ">
+        Modo Retail
+      </button>
 
-  <button id="btnAdminTpSet" style="
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#4fc3f7;
-    color:#001018;
-    font-weight:bold;
-    margin-top:12px;
-    font-size:16px;
-  ">
-    Fijar salida
-  </button>
+      <button id="btnAdminTransport" style="
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:10px;
+        background:#4fc3f7;
+        color:#001018;
+        font-weight:bold;
+        margin-top:12px;
+        font-size:16px;
+      ">
+        Transporte
+      </button>
 
-  <button id="btnAdminTpRecv" style="
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#4fc3f7;
-    color:#001018;
-    font-weight:bold;
-    margin-top:12px;
-    font-size:16px;
-  ">
-    Recibir
-  </button>
+      <!-- SUBMENU TRANSPORTE -->
+      <div id="adminTransportSubmenu" style="
+        display:none;
+        margin-top:14px;
+        padding:12px;
+        border:1px solid #263238;
+        border-radius:12px;
+        background:#0b1118;
+      ">
 
-  <button id="btnAdminTpDone" style="
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#4fc3f7;
-    color:#001018;
-    font-weight:bold;
-    margin-top:12px;
-    font-size:16px;
-  ">
-    Cerrar ciclo
-  </button>
+        <div class="label" style="color:#4fc3f7; margin-top:0;">
+          Transporte
+        </div>
 
-  <button id="btnAdminTransportBack" style="
-    width:100%;
-    padding:10px;
-    border:none;
-    border-radius:10px;
-    background:#37474f;
-    color:white;
-    font-weight:bold;
-    margin-top:16px;
-  ">
-    Volver
-  </button>
-<!-- SUBMENU TRANSPORTE -->
-<div id="adminTransportSubmenu" style="
-  display:none;
-  margin-top:14px;
-  padding:12px;
-  border:1px solid #263238;
-  border-radius:12px;
-  background:#0b1118;
-">
+        <button id="btnAdminTpSet" style="
+          width:100%;
+          padding:12px;
+          border:none;
+          border-radius:10px;
+          background:#4fc3f7;
+          color:#001018;
+          font-weight:bold;
+          margin-top:12px;
+          font-size:16px;
+        ">
+          Fijar salida
+        </button>
 
-  <div class="label" style="color:#4fc3f7; margin-top:0;">
-    Transporte
-  </div>
+        <button id="btnAdminTpRecv" style="
+          width:100%;
+          padding:12px;
+          border:none;
+          border-radius:10px;
+          background:#4fc3f7;
+          color:#001018;
+          font-weight:bold;
+          margin-top:12px;
+          font-size:16px;
+        ">
+          Recibir
+        </button>
 
-  <button id="btnAdminTpSet" style="
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#4fc3f7;
-    color:#001018;
-    font-weight:bold;
-    margin-top:12px;
-    font-size:16px;
-  ">
-    Fijar salida
-  </button>
+        <button id="btnAdminTpDone" style="
+          width:100%;
+          padding:12px;
+          border:none;
+          border-radius:10px;
+          background:#4fc3f7;
+          color:#001018;
+          font-weight:bold;
+          margin-top:12px;
+          font-size:16px;
+        ">
+          Cerrar ciclo
+        </button>
 
-  <button id="btnAdminTpRecv" style="
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#4fc3f7;
-    color:#001018;
-    font-weight:bold;
-    margin-top:12px;
-    font-size:16px;
-  ">
-    Recibir
-  </button>
+        <button id="btnAdminTransportBack" style="
+          width:100%;
+          padding:10px;
+          border:none;
+          border-radius:10px;
+          background:#37474f;
+          color:white;
+          font-weight:bold;
+          margin-top:16px;
+        ">
+          Volver
+        </button>
 
-  <button id="btnAdminTpDone" style="
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#4fc3f7;
-    color:#001018;
-    font-weight:bold;
-    margin-top:12px;
-    font-size:16px;
-  ">
-    Cerrar ciclo
-  </button>
+      </div>
 
-  <button id="btnAdminTransportBack" style="
-    width:100%;
-    padding:10px;
-    border:none;
-    border-radius:10px;
-    background:#37474f;
-    color:white;
-    font-weight:bold;
-    margin-top:16px;
-  ">
-    Volver
-  </button>
+      <button id="btnAdminInventory" style="
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:10px;
+        background:#4fc3f7;
+        color:#001018;
+        font-weight:bold;
+        margin-top:12px;
+        font-size:16px;
+      ">
+        Inventario
+      </button>
 
-</div>
-</div>
+      <!-- SUBMENU INVENTARIO -->
+      <div id="adminInventorySubmenu" style="
+        display:none;
+        margin-top:14px;
+        padding:12px;
+        border:1px solid #263238;
+        border-radius:12px;
+        background:#0b1118;
+      ">
 
-  <button id="btnAdminInventory" style="
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#4fc3f7;
-    color:#001018;
-    font-weight:bold;
-    margin-top:12px;
-    font-size:16px;
-  ">
-    Inventario
-  </button>
-  <!-- SUBMENU INVENTARIO -->
-<div id="adminInventorySubmenu" style="
-  display:none;
-  margin-top:14px;
-  padding:12px;
-  border:1px solid #263238;
-  border-radius:12px;
-  background:#0b1118;
-">
+        <div class="label" style="color:#4fc3f7; margin-top:0;">
+          Inventario
+        </div>
 
-  <div class="label" style="color:#4fc3f7; margin-top:0;">
-    Inventario
-  </div>
+        <button id="btnAdminInvBase" style="
+          width:100%;
+          padding:12px;
+          border:none;
+          border-radius:10px;
+          background:#4fc3f7;
+          color:#001018;
+          font-weight:bold;
+          margin-top:12px;
+          font-size:16px;
+        ">
+          Fijar base
+        </button>
 
-  <button id="btnAdminInvBase" style="
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#4fc3f7;
-    color:#001018;
-    font-weight:bold;
-    margin-top:12px;
-    font-size:16px;
-  ">
-    Fijar base
-  </button>
+        <button id="btnAdminInvReset" style="
+          width:100%;
+          padding:12px;
+          border:none;
+          border-radius:10px;
+          background:#4fc3f7;
+          color:#001018;
+          font-weight:bold;
+          margin-top:12px;
+          font-size:16px;
+        ">
+          Reset base
+        </button>
 
-  <button id="btnAdminInvReset" style="
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#4fc3f7;
-    color:#001018;
-    font-weight:bold;
-    margin-top:12px;
-    font-size:16px;
-  ">
-    Reset base
-  </button>
+        <button id="btnAdminInventoryBack" style="
+          width:100%;
+          padding:10px;
+          border:none;
+          border-radius:10px;
+          background:#37474f;
+          color:white;
+          font-weight:bold;
+          margin-top:16px;
+        ">
+          Volver
+        </button>
 
-  <button id="btnAdminInventoryBack" style="
-    width:100%;
-    padding:10px;
-    border:none;
-    border-radius:10px;
-    background:#37474f;
-    color:white;
-    font-weight:bold;
-    margin-top:16px;
-  ">
-    Volver
-  </button>
+      </div>
 
-</div>
+      <button id="btnAdminRetail" style="
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:10px;
+        background:#4fc3f7;
+        color:#001018;
+        font-weight:bold;
+        margin-top:12px;
+        font-size:16px;
+      ">
+        Retail
+      </button>
 
-  <button id="btnAdminRetail" style="
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#4fc3f7;
-    color:#001018;
-    font-weight:bold;
-    margin-top:12px;
-    font-size:16px;
-  ">
-    Retail
-  </button>
-  <!-- SUBMENU RETAIL -->
-<div id="adminRetailSubmenu" style="
-  display:none;
-  margin-top:14px;
-  padding:12px;
-  border:1px solid #263238;
-  border-radius:12px;
-  background:#0b1118;
-">
+      <!-- SUBMENU RETAIL -->
+      <div id="adminRetailSubmenu" style="
+        display:none;
+        margin-top:14px;
+        padding:12px;
+        border:1px solid #263238;
+        border-radius:12px;
+        background:#0b1118;
+      ">
 
-  <div class="label" style="color:#4fc3f7; margin-top:0;">
-    Retail
-  </div>
+        <div class="label" style="color:#4fc3f7; margin-top:0;">
+          Retail
+        </div>
 
-  <button id="btnAdminRetailBase" style="
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#4fc3f7;
-    color:#001018;
-    font-weight:bold;
-    margin-top:12px;
-    font-size:16px;
-  ">
-    Fijar base Retail
-  </button>
+        <button id="btnAdminRetailBase" style="
+          width:100%;
+          padding:12px;
+          border:none;
+          border-radius:10px;
+          background:#4fc3f7;
+          color:#001018;
+          font-weight:bold;
+          margin-top:12px;
+          font-size:16px;
+        ">
+          Fijar base Retail
+        </button>
 
-  <button id="btnAdminRetailReset" style="
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#4fc3f7;
-    color:#001018;
-    font-weight:bold;
-    margin-top:12px;
-    font-size:16px;
-  ">
-    Reset base Retail
-  </button>
+        <button id="btnAdminRetailReset" style="
+          width:100%;
+          padding:12px;
+          border:none;
+          border-radius:10px;
+          background:#4fc3f7;
+          color:#001018;
+          font-weight:bold;
+          margin-top:12px;
+          font-size:16px;
+        ">
+          Reset base Retail
+        </button>
 
-  <button id="btnAdminRetailBack" style="
-    width:100%;
-    padding:10px;
-    border:none;
-    border-radius:10px;
-    background:#37474f;
-    color:white;
-    font-weight:bold;
-    margin-top:16px;
-  ">
-    Volver
-  </button>
+        <button id="btnAdminRetailBack" style="
+          width:100%;
+          padding:10px;
+          border:none;
+          border-radius:10px;
+          background:#37474f;
+          color:white;
+          font-weight:bold;
+          margin-top:16px;
+        ">
+          Volver
+        </button>
 
-</div>
+      </div>
 
-  <button id="btnBackFromAdmin" style="
-    width:100%;
-    padding:10px;
-    border:none;
-    border-radius:10px;
-    background:#37474f;
-    color:white;
-    font-weight:bold;
-    margin-top:18px;
-  ">
-    Volver
-  </button>
+      <button id="btnBackFromAdmin" style="
+        width:100%;
+        padding:10px;
+        border:none;
+        border-radius:10px;
+        background:#37474f;
+        color:white;
+        font-weight:bold;
+        margin-top:18px;
+      ">
+        Volver
+      </button>
 
-</div>
-<!-- VISTA DEMO LADO A LADO -->
-<div id="demoSideBySideView" style="
-  display:none;
-  gap:16px;
-  align-items:flex-start;
-">
-
-  <div style="
-    flex:1;
-    min-width:0;
-    border:1px solid #263238;
-    border-radius:14px;
-    padding:12px;
-    background:#0b1118;
-  ">
-    <div class="label" style="color:#4fc3f7; margin-top:0;">
-      Vista operativa
     </div>
 
-    <div id="demoOperationalMount"></div>
-  </div>
+    <!-- VISTA DEMO LADO A LADO -->
+    <div id="demoSideBySideView" style="
+      display:none;
+    ">
 
-  <div style="
-    flex:1;
-    min-width:0;
-    border:1px solid #263238;
-    border-radius:14px;
-    padding:12px;
-    background:#0b1118;
-  ">
-    <div class="label" style="color:#4fc3f7; margin-top:0;">
-      Administración
+      <div style="
+        display:flex;
+        gap:16px;
+        align-items:flex-start;
+      ">
+
+        <div style="
+          flex:1;
+          min-width:0;
+          border:1px solid #263238;
+          border-radius:14px;
+          padding:12px;
+          background:#0b1118;
+        ">
+          <div class="label" style="color:#4fc3f7; margin-top:0;">
+            Vista operativa
+          </div>
+
+          <div id="demoOperationalMount"></div>
+        </div>
+
+        <div style="
+          flex:1;
+          min-width:0;
+          border:1px solid #263238;
+          border-radius:14px;
+          padding:12px;
+          background:#0b1118;
+        ">
+          <div class="label" style="color:#4fc3f7; margin-top:0;">
+            Administración
+          </div>
+
+          <div id="demoAdminMount"></div>
+        </div>
+
+      </div>
+
+      <button id="btnExitDemoSideBySide" style="
+        width:100%;
+        padding:10px;
+        border:none;
+        border-radius:10px;
+        background:#37474f;
+        color:white;
+        font-weight:bold;
+        margin-top:16px;
+      ">
+        Volver
+      </button>
+
     </div>
 
-    <div id="demoAdminMount"></div>
-  </div>
-
-</div>
-    
     <!-- DASHBOARD MULTI-CAJA -->
     <div id="dashboardView" style="display:none;">
 
       <div class="label">Cajas activas</div>
-  
 
       <table style="
         width:100%;
@@ -736,19 +698,21 @@
 
         <tbody id="dashboardRows"></tbody>
       </table>
-    <button id="btnBackFromDashboard" style="
-  width:100%;
-  padding:10px;
-  border:none;
-  border-radius:10px;
-  background:#37474f;
-  color:white;
-  font-weight:bold;
-  margin-top:14px;
-  margin-bottom:14px;
-">
-  Volver
-</button>
+
+      <button id="btnBackFromDashboard" style="
+        width:100%;
+        padding:10px;
+        border:none;
+        border-radius:10px;
+        background:#37474f;
+        color:white;
+        font-weight:bold;
+        margin-top:14px;
+        margin-bottom:14px;
+      ">
+        Volver
+      </button>
+
     </div>
 
     <!-- RETAIL INTERACTIVO -->
@@ -825,6 +789,6 @@
 
   </div>
 
- <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
