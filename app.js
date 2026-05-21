@@ -8,7 +8,7 @@ console.log("APP.JS LEWMIS CARGADO");
 // =========================
 let currentLang = "EN";
 let dashboardMode = false;
-let currentScreen = "single"; // single | admin | dashboard | retail
+let currentScreen = "single"; // single | admin | dashboard | retail/ demo
 
 // =========================
 // RETAIL INTERACTIVO
@@ -794,82 +794,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnOpenDashboard =
     document.getElementById("btnOpenDashboard");
 
-  // =========================
-// ADMIN - VISTA DEMO LADO A LADO
-// Muestra operación + administración
-// en la misma pantalla.
-// =========================
-if (btnDemoSideBySide) {
-  btnDemoSideBySide.addEventListener("click", () => {
-    currentScreen = "demo";
-    dashboardMode = false;
-
-    const singleView =
-      document.getElementById("singleView");
-
-    const adminView =
-      document.getElementById("adminView");
-
-    const dashboardView =
-      document.getElementById("dashboardView");
-
-    const retailView =
-      document.getElementById("retailView");
-
-    const demoView =
-      document.getElementById("demoSideBySideView");
-
-    const opMount =
-      document.getElementById("demoOperationalMount");
-
-    const adminMount =
-      document.getElementById("demoAdminMount");
-
-    if (!singleView || !adminView || !demoView || !opMount || !adminMount) {
-      console.error("Faltan elementos para vista demo lado a lado.");
-      return;
-    }
-
-    // Mover vistas existentes dentro del contenedor demo.
-    opMount.appendChild(singleView);
-    adminMount.appendChild(adminView);
-
-    singleView.style.display =
-      "block";
-
-    adminView.style.display =
-      "block";
-
-    if (dashboardView) {
-      dashboardView.style.display =
-        "none";
-    }
-
-    if (retailView) {
-      retailView.style.display =
-        "none";
-    }
-
-    demoView.style.display =
-      "flex";
-
-    document.getElementById("title").innerText =
-      "LEWMIS Demo";
-
-    const btn =
-      document.getElementById("btnDashboard");
-
-    if (btn) {
-      btn.style.display =
-        "none";
-    }
-
-    loadBoxStatus();
-  });
-}
-
   const btnDemoSideBySide =
   document.getElementById("btnDemoSideBySide");
+
+  const btnExitDemoSideBySide =
+  document.getElementById("btnExitDemoSideBySide");
 
   const btnBackFromAdmin =
     document.getElementById("btnBackFromAdmin");
@@ -1030,7 +959,143 @@ const btnAdminMode4 =
       loadBoxStatus();
     });
   }
+// =========================
+// ADMIN - VISTA DEMO LADO A LADO
+// Muestra operación + administración
+// en la misma pantalla.
+// =========================
+if (btnDemoSideBySide) {
+  btnDemoSideBySide.addEventListener("click", () => {
+    currentScreen = "demo";
+    dashboardMode = false;
 
+    const singleView =
+      document.getElementById("singleView");
+
+    const adminView =
+      document.getElementById("adminView");
+
+    const dashboardView =
+      document.getElementById("dashboardView");
+
+    const retailView =
+      document.getElementById("retailView");
+
+    const demoView =
+      document.getElementById("demoSideBySideView");
+
+    const opMount =
+      document.getElementById("demoOperationalMount");
+
+    const adminMount =
+      document.getElementById("demoAdminMount");
+
+    const card =
+      document.querySelector(".card");
+
+    if (!singleView || !adminView || !demoView || !opMount || !adminMount || !card) {
+      console.error("Faltan elementos para vista demo lado a lado.");
+      return;
+    }
+
+    card.classList.add("demo-wide");
+
+    opMount.appendChild(singleView);
+    adminMount.appendChild(adminView);
+
+    singleView.style.display =
+      "block";
+
+    adminView.style.display =
+      "block";
+
+    if (dashboardView) {
+      dashboardView.style.display =
+        "none";
+    }
+
+    if (retailView) {
+      retailView.style.display =
+        "none";
+    }
+
+    demoView.style.display =
+      "block";
+
+    setText("title", "LEWMIS Demo");
+
+    const btn =
+      document.getElementById("btnDashboard");
+
+    if (btn) {
+      btn.style.display =
+        "none";
+    }
+
+    loadBoxStatus();
+  });
+}
+// =========================
+// DEMO LADO A LADO - VOLVER
+// Devuelve singleView y adminView
+// a sus lugares originales.
+// =========================
+if (btnExitDemoSideBySide) {
+  btnExitDemoSideBySide.addEventListener("click", () => {
+    currentScreen = "admin";
+    dashboardMode = false;
+
+    const singleView =
+      document.getElementById("singleView");
+
+    const adminView =
+      document.getElementById("adminView");
+
+    const demoView =
+      document.getElementById("demoSideBySideView");
+
+    const dashboardView =
+      document.getElementById("dashboardView");
+
+    const retailView =
+      document.getElementById("retailView");
+
+    const card =
+      document.querySelector(".card");
+
+    if (!singleView || !adminView || !demoView || !card) {
+      console.error("No pude salir de vista demo.");
+      return;
+    }
+
+    card.classList.remove("demo-wide");
+
+    card.insertBefore(singleView, adminView);
+    card.insertBefore(adminView, demoView);
+
+    singleView.style.display =
+      "none";
+
+    adminView.style.display =
+      "block";
+
+    demoView.style.display =
+      "none";
+
+    if (dashboardView) {
+      dashboardView.style.display =
+        "none";
+    }
+
+    if (retailView) {
+      retailView.style.display =
+        "none";
+    }
+
+    setText("title", "LEWMIS Administración");
+  });
+}
+  
   // =========================
   // DASHBOARD - VOLVER A ADMIN
   // =========================
