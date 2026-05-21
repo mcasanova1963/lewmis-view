@@ -784,6 +784,43 @@ async function loadBoxStatus() {
   );
 }
 
+function openAdminView() {
+  currentScreen = "admin";
+  dashboardMode = false;
+
+  setText("title", "LEWMIS Administración");
+
+  document.getElementById("singleView").style.display =
+    "none";
+
+  document.getElementById("dashboardView").style.display =
+    "none";
+
+  const retailView =
+    document.getElementById("retailView");
+
+  if (retailView) {
+    retailView.style.display =
+      "none";
+  }
+
+  const adminView =
+    document.getElementById("adminView");
+
+  if (adminView) {
+    adminView.style.display =
+      "block";
+  }
+
+  const btn =
+    document.getElementById("btnDashboard");
+
+  if (btn) {
+    btn.style.display =
+      "none";
+  }
+}
+
 // =========================
 // DOM READY / BOTONES
 // =========================
@@ -890,56 +927,111 @@ const btnAdminMode4 =
   const btnPayNow =
     document.getElementById("btnPayNow");
 
+  const adminPasswordModal =
+  document.getElementById("adminPasswordModal");
+
+const adminPasswordInput =
+  document.getElementById("adminPasswordInput");
+
+const adminPasswordError =
+  document.getElementById("adminPasswordError");
+
+const btnAdminPasswordSubmit =
+  document.getElementById("btnAdminPasswordSubmit");
+
+const btnAdminPasswordCancel =
+  document.getElementById("btnAdminPasswordCancel");
+
   console.log("BTN ADMIN TARE =", btnAdminTare);
 
-  // =========================
-// ABRIR ADMIN CON PASSWORD
-// Seguridad básica para demo.
-// Para producción se debe usar Auth/RLS.
+ // =========================
+// ABRIR ADMIN CON MODAL HTML
 // =========================
 if (btn) {
   btn.addEventListener("click", () => {
-
-    const adminPassword =
-      prompt("Ingrese password de administración:");
-
-    if (adminPassword !== "1234") {
-      console.warn("Acceso admin rechazado.");
-      return;
+    if (adminPasswordModal) {
+      adminPasswordModal.style.display =
+        "flex";
     }
 
-    currentScreen = "admin";
-    dashboardMode = false;
+    if (adminPasswordInput) {
+      adminPasswordInput.value =
+        "";
 
-    setText("title", "LEWMIS Administración");
+      setTimeout(() => {
+        adminPasswordInput.focus();
+      }, 100);
+    }
 
-    document.getElementById("singleView").style.display =
-      "none";
-
-    document.getElementById("dashboardView").style.display =
-      "none";
-
-    const retailView =
-      document.getElementById("retailView");
-
-    if (retailView) {
-      retailView.style.display =
+    if (adminPasswordError) {
+      adminPasswordError.style.display =
         "none";
     }
+  });
+}
+// =========================
+// ADMIN PASSWORD - ENTRAR
+// =========================
+if (btnAdminPasswordSubmit) {
+  btnAdminPasswordSubmit.addEventListener("click", () => {
+    const value =
+      adminPasswordInput?.value || "";
 
-    const adminView =
-      document.getElementById("adminView");
+    if (value === "1234") {
+      if (adminPasswordModal) {
+        adminPasswordModal.style.display =
+          "none";
+      }
 
-    if (adminView) {
-      adminView.style.display =
-        "block";
+      openAdminView();
+
+    } else {
+      if (adminPasswordError) {
+        adminPasswordError.style.display =
+          "block";
+      }
+
+      if (adminPasswordInput) {
+        adminPasswordInput.value =
+          "";
+
+        adminPasswordInput.focus();
+      }
     }
-
-    btn.style.display =
-      "none";
   });
 }
 
+// =========================
+// ADMIN PASSWORD - CANCELAR
+// =========================
+if (btnAdminPasswordCancel) {
+  btnAdminPasswordCancel.addEventListener("click", () => {
+    if (adminPasswordModal) {
+      adminPasswordModal.style.display =
+        "none";
+    }
+
+    if (adminPasswordError) {
+      adminPasswordError.style.display =
+        "none";
+    }
+  });
+}
+
+// =========================
+// ADMIN PASSWORD - ENTER
+// =========================
+if (adminPasswordInput) {
+  adminPasswordInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      btnAdminPasswordSubmit?.click();
+    }
+
+    if (e.key === "Escape") {
+      btnAdminPasswordCancel?.click();
+    }
+  });
+}
   // =========================
   // ADMIN - DASHBOARD
   // =========================
