@@ -1020,19 +1020,32 @@ if (btnDemoSideBySide) {
     }
 
     demoView.style.display =
-      "block";
+  "block";
 
-    setText("title", "LEWMIS Demo");
+setText("title", "LEWMIS Demo");
 
-    const btn =
-      document.getElementById("btnDashboard");
+const btn =
+  document.getElementById("btnDashboard");
 
-    if (btn) {
-      btn.style.display =
-        "none";
-    }
+if (btn) {
+  btn.style.display =
+    "none";
+}
 
-    loadBoxStatus();
+// =========================
+// DEMO - OCULTAR VOLVER ADMIN
+// En modo lado a lado usamos solo
+// el botón grande Volver de la vista demo.
+// =========================
+const btnBackFromAdmin =
+  document.getElementById("btnBackFromAdmin");
+
+if (btnBackFromAdmin) {
+  btnBackFromAdmin.style.display =
+    "none";
+}
+
+loadBoxStatus();
   });
 }
 // =========================
@@ -1042,7 +1055,7 @@ if (btnDemoSideBySide) {
 // =========================
 if (btnExitDemoSideBySide) {
   btnExitDemoSideBySide.addEventListener("click", () => {
-    currentScreen = "admin";
+    currentScreen = "single";
     dashboardMode = false;
 
     const singleView =
@@ -1063,21 +1076,32 @@ if (btnExitDemoSideBySide) {
     const card =
       document.querySelector(".card");
 
+    const btn =
+      document.getElementById("btnDashboard");
+
+    const btnBackFromAdmin =
+      document.getElementById("btnBackFromAdmin");
+
     if (!singleView || !adminView || !demoView || !card) {
       console.error("No pude salir de vista demo.");
       return;
     }
 
-    card.classList.remove("demo-wide");
-
-    card.insertBefore(singleView, adminView);
+    // =========================
+    // DEVOLVER VISTAS AL CARD PRINCIPAL
+    // El punto de referencia correcto es demoView,
+    // porque demoView sí es hijo directo de .card.
+    // =========================
+    card.insertBefore(singleView, demoView);
     card.insertBefore(adminView, demoView);
 
+    card.classList.remove("demo-wide");
+
     singleView.style.display =
-      "none";
+      "block";
 
     adminView.style.display =
-      "block";
+      "none";
 
     demoView.style.display =
       "none";
@@ -1092,7 +1116,22 @@ if (btnExitDemoSideBySide) {
         "none";
     }
 
-    setText("title", "LEWMIS Administración");
+    if (btn) {
+      btn.style.display =
+        "block";
+
+      btn.innerText =
+        "Administración";
+    }
+
+    if (btnBackFromAdmin) {
+      btnBackFromAdmin.style.display =
+        "block";
+    }
+
+    setText("title", "LEWMIS");
+
+    loadBoxStatus();
   });
 }
   
