@@ -182,7 +182,19 @@
 ">
   Administración
 </button>
-
+<button id="btnDemoSideBySide" style="
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#ffd54f;
+  color:#001018;
+  font-weight:bold;
+  margin-top:12px;
+  font-size:16px;
+">
+  Vista demo lado a lado
+</button>
       <div class="small" id="updated">Última actualización: -</div>
 
     </div>
@@ -659,6 +671,45 @@
   </button>
 
 </div>
+<!-- VISTA DEMO LADO A LADO -->
+<div id="demoSideBySideView" style="
+  display:none;
+  gap:16px;
+  align-items:flex-start;
+">
+
+  <div style="
+    flex:1;
+    min-width:0;
+    border:1px solid #263238;
+    border-radius:14px;
+    padding:12px;
+    background:#0b1118;
+  ">
+    <div class="label" style="color:#4fc3f7; margin-top:0;">
+      Vista operativa
+    </div>
+
+    <div id="demoOperationalMount"></div>
+  </div>
+
+  <div style="
+    flex:1;
+    min-width:0;
+    border:1px solid #263238;
+    border-radius:14px;
+    padding:12px;
+    background:#0b1118;
+  ">
+    <div class="label" style="color:#4fc3f7; margin-top:0;">
+      Administración
+    </div>
+
+    <div id="demoAdminMount"></div>
+  </div>
+
+</div>
+    
     <!-- DASHBOARD MULTI-CAJA -->
     <div id="dashboardView" style="display:none;">
 
