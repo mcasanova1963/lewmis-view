@@ -794,6 +794,83 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnOpenDashboard =
     document.getElementById("btnOpenDashboard");
 
+  // =========================
+// ADMIN - VISTA DEMO LADO A LADO
+// Muestra operación + administración
+// en la misma pantalla.
+// =========================
+if (btnDemoSideBySide) {
+  btnDemoSideBySide.addEventListener("click", () => {
+    currentScreen = "demo";
+    dashboardMode = false;
+
+    const singleView =
+      document.getElementById("singleView");
+
+    const adminView =
+      document.getElementById("adminView");
+
+    const dashboardView =
+      document.getElementById("dashboardView");
+
+    const retailView =
+      document.getElementById("retailView");
+
+    const demoView =
+      document.getElementById("demoSideBySideView");
+
+    const opMount =
+      document.getElementById("demoOperationalMount");
+
+    const adminMount =
+      document.getElementById("demoAdminMount");
+
+    if (!singleView || !adminView || !demoView || !opMount || !adminMount) {
+      console.error("Faltan elementos para vista demo lado a lado.");
+      return;
+    }
+
+    // Mover vistas existentes dentro del contenedor demo.
+    opMount.appendChild(singleView);
+    adminMount.appendChild(adminView);
+
+    singleView.style.display =
+      "block";
+
+    adminView.style.display =
+      "block";
+
+    if (dashboardView) {
+      dashboardView.style.display =
+        "none";
+    }
+
+    if (retailView) {
+      retailView.style.display =
+        "none";
+    }
+
+    demoView.style.display =
+      "flex";
+
+    document.getElementById("title").innerText =
+      "LEWMIS Demo";
+
+    const btn =
+      document.getElementById("btnDashboard");
+
+    if (btn) {
+      btn.style.display =
+        "none";
+    }
+
+    loadBoxStatus();
+  });
+}
+
+  const btnDemoSideBySide =
+  document.getElementById("btnDemoSideBySide");
+
   const btnBackFromAdmin =
     document.getElementById("btnBackFromAdmin");
 
