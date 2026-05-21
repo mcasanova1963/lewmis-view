@@ -893,41 +893,52 @@ const btnAdminMode4 =
   console.log("BTN ADMIN TARE =", btnAdminTare);
 
   // =========================
-  // ABRIR ADMIN
-  // =========================
-  if (btn) {
-    btn.addEventListener("click", () => {
-      currentScreen = "admin";
-      dashboardMode = false;
+// ABRIR ADMIN CON PASSWORD
+// Seguridad básica para demo.
+// Para producción se debe usar Auth/RLS.
+// =========================
+if (btn) {
+  btn.addEventListener("click", () => {
 
-      setText("title", "LEWMIS Administración");
+    const adminPassword =
+      prompt("Ingrese password de administración:");
 
-      document.getElementById("singleView").style.display =
+    if (adminPassword !== "1234") {
+      console.warn("Acceso admin rechazado.");
+      return;
+    }
+
+    currentScreen = "admin";
+    dashboardMode = false;
+
+    setText("title", "LEWMIS Administración");
+
+    document.getElementById("singleView").style.display =
+      "none";
+
+    document.getElementById("dashboardView").style.display =
+      "none";
+
+    const retailView =
+      document.getElementById("retailView");
+
+    if (retailView) {
+      retailView.style.display =
         "none";
+    }
 
-      document.getElementById("dashboardView").style.display =
-        "none";
+    const adminView =
+      document.getElementById("adminView");
 
-      const retailView =
-        document.getElementById("retailView");
+    if (adminView) {
+      adminView.style.display =
+        "block";
+    }
 
-      if (retailView) {
-        retailView.style.display =
-          "none";
-      }
-
-      const adminView =
-        document.getElementById("adminView");
-
-      if (adminView) {
-        adminView.style.display =
-          "block";
-      }
-
-      btn.style.display =
-        "none";
-    });
-  }
+    btn.style.display =
+      "none";
+  });
+}
 
   // =========================
   // ADMIN - DASHBOARD
