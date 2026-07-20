@@ -1,7 +1,7 @@
 const SUPABASE_URL = "https://unpxicyojsymrjyyjidj.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVucHhpY3lvanN5bXJqeXlqaWRqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcwNjAwMDIsImV4cCI6MjA5MjYzNjAwMn0.hKY-YWk7FxZ_YGWL5zSlG1Ube8PcU8FXXx4Xbzgv4Lc";
 
-console.log("APP.JS LEWMIS CARGADO");
+console.log("APP.JS LEWMIS CARGADO - V22 CACHE FIX");
 
 // =========================
 // ESTADO GLOBAL WEB
@@ -81,6 +81,66 @@ function formatWeight(kg, unit) {
   }
 
   return roundedKg.toFixed(2) + " kg";
+}
+
+function parseUpdatedAtMs(value) {
+  if (value === null || value === undefined || value === "") {
+    return 0;
+  }
+
+  if (typeof value === "number") {
+    return value < 10000000000 ? value * 1000 : value;
+  }
+
+  const raw = value.toString().trim();
+
+  const numeric = Number(raw);
+  if (!Number.isNaN(numeric)) {
+    return numeric < 10000000000 ? numeric * 1000 : numeric;
+  }
+
+  const parsed = Date.parse(raw);
+  if (!Number.isNaN(parsed)) {
+    return parsed;
+  }
+
+  return 0;
+}
+
+function formatUpdatedAt(value) {
+  const ms = parseUpdatedAtMs(value);
+  if (!ms) return "-";
+  return new Date(ms).toLocaleString("es-CO");
+}
+
+function getRequestedBoxId() {
+  const params = new URLSearchParams(window.location.search);
+  return (
+    params.get("box") ||
+    params.get("box_id") ||
+    params.get("BOX") ||
+    ""
+  ).trim();
+}
+
+function selectLatestBox(rows) {
+  const requestedBoxId =
+    getRequestedBoxId().toLowerCase();
+
+  let candidates =
+    Array.isArray(rows) ? rows.slice() : [];
+
+  if (requestedBoxId) {
+    candidates = candidates.filter((box) =>
+      String(box.box_id || "").toLowerCase() === requestedBoxId
+    );
+  }
+
+  candidates.sort((a, b) =>
+    parseUpdatedAtMs(b.updated_at) - parseUpdatedAtMs(a.updated_at)
+  );
+
+  return candidates[0] || null;
 }
 
 function setText(id, text) {
@@ -315,20 +375,27 @@ async function runAdminButtonCommand(button, command, normalText) {
 // CARGA DESDE SUPABASE
 // =========================
 async function loadBoxStatus() {
-  const url = dashboardMode
-    ? SUPABASE_URL +
-      "/rest/v1/box_status?select=%2A&order=updated_at.desc&limit=50"
-    : SUPABASE_URL +
-      "/rest/v1/box_status?select=%2A&order=updated_at.desc&limit=1";
+  const limit =
+    dashboardMode ? 50 : 100;
+
+  const url =
+    SUPABASE_URL +
+    "/rest/v1/box_status?select=%2A&order=updated_at.desc&limit=" +
+    limit;
 
   const res = await fetch(url, {
+    cache: "no-store",
     headers: {
       "apikey": SUPABASE_ANON_KEY,
-      "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
+      "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+      "Cache-Control": "no-cache, no-store, must-revalidate",
+      "Pragma": "no-cache"
     }
   });
 
   const data = await res.json();
+
+  console.log("SUPABASE RAW DATA:", data);
 
   if (dashboardMode) {
     renderDashboard(data);
@@ -340,9 +407,15 @@ async function loadBoxStatus() {
     return;
   }
 
-  const box = data[0];
+  const box =
+    selectLatestBox(data);
 
-  console.log("SUPABASE DATA:", data);
+  if (!box) {
+    setText("state", "CAJA NO ENCONTRADA");
+    return;
+  }
+
+  console.log("SUPABASE BOX SELECTED:", box);
 
   const unit =
     (box.unit || "kg").toLowerCase();
@@ -775,12 +848,9 @@ async function loadBoxStatus() {
       : "-"
   );
 
-  const d =
-    new Date(Number(box.updated_at));
-
   setText(
     "updated",
-    tr("Última actualización:") + " " + d.toLocaleString("es-CO")
+    tr("Última actualización:") + " " + formatUpdatedAt(box.updated_at)
   );
 }
 
@@ -1681,7 +1751,7 @@ function addRetailCartItem(box) {
   console.log("INTENTO AGREGAR AL CARRITO:", box);
 
   const eventTimeBucket =
-    Math.floor(Number(box.updated_at || Date.now()) / 3000);
+    Math.floor(parseUpdatedAtMs(box.updated_at || Date.now()) / 3000);
 
   const eventWeight =
     Number(box.weight_kg || 0).toFixed(3);
