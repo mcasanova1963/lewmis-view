@@ -1,7 +1,10 @@
 const SUPABASE_URL = "https://unpxicyojsymrjyyjidj.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVucHhpY3lvanN5bXJqeXlqaWRqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcwNjAwMDIsImV4cCI6MjA5MjYzNjAwMn0.hKY-YWk7FxZ_YGWL5zSlG1Ube8PcU8FXXx4Xbzgv4Lc";
 
-console.log("APP.JS LEWMIS CARGADO - V22 CACHE FIX");
+console.log("APP.JS LEWMIS CARGADO - V24 BOX ID FIX");
+
+// Caja predeterminada del prototipo; la URL puede seleccionar otra.
+const DEFAULT_BOX_ID = "LEW-0C7A2A";
 
 // =========================
 // ESTADO GLOBAL WEB
@@ -120,27 +123,14 @@ function getRequestedBoxId() {
     params.get("box_id") ||
     params.get("BOX") ||
     ""
-  ).trim();
+  ).trim() || DEFAULT_BOX_ID;
 }
 
-function selectLatestBox(rows) {
-  const requestedBoxId =
-    getRequestedBoxId().toLowerCase();
-
-  let candidates =
-    Array.isArray(rows) ? rows.slice() : [];
-
-  if (requestedBoxId) {
-    candidates = candidates.filter((box) =>
-      String(box.box_id || "").toLowerCase() === requestedBoxId
-    );
-  }
-
-  candidates.sort((a, b) =>
-    parseUpdatedAtMs(b.updated_at) - parseUpdatedAtMs(a.updated_at)
-  );
-
-  return candidates[0] || null;
+function selectRequestedBox(rows, requestedBoxId = getRequestedBoxId()) {
+  if (!Array.isArray(rows)) return null;
+  return rows.find((box) =>
+    String(box.box_id || "") === requestedBoxId
+  ) || null;
 }
 
 function setText(id, text) {
@@ -375,13 +365,19 @@ async function runAdminButtonCommand(button, command, normalText) {
 // CARGA DESDE SUPABASE
 // =========================
 async function loadBoxStatus() {
-  const limit =
-    dashboardMode ? 50 : 100;
+  const multiBox = dashboardMode;
+  const requestedBoxId = getRequestedBoxId();
+  const query = new URLSearchParams({ select: "*" });
 
-  const url =
-    SUPABASE_URL +
-    "/rest/v1/box_status?select=%2A&order=updated_at.desc&limit=" +
-    limit;
+  if (multiBox) {
+    query.set("order", "updated_at.desc");
+    query.set("limit", "50");
+  } else {
+    query.set("box_id", "eq." + requestedBoxId);
+    query.set("limit", "1");
+  }
+
+  const url = SUPABASE_URL + "/rest/v1/box_status?" + query.toString();
 
   const res = await fetch(url, {
     cache: "no-store",
@@ -397,20 +393,27 @@ async function loadBoxStatus() {
 
   console.log("SUPABASE RAW DATA:", data);
 
-  if (dashboardMode) {
+  // Ignorar respuestas de otra vista si el usuario cambió mientras se consultaba.
+  if (multiBox !== dashboardMode) return;
+
+  if (!res.ok || !Array.isArray(data)) {
+    console.error("Error consultando box_status:", res.status, data);
+    if (!multiBox) {
+      setText("boxId", "-");
+      setText("state", "ERROR DE CONSULTA");
+    }
+    return;
+  }
+
+  if (multiBox) {
     renderDashboard(data);
     return;
   }
 
-  if (!data || data.length === 0) {
-    setText("state", "SIN DATOS");
-    return;
-  }
-
-  const box =
-    selectLatestBox(data);
+  const box = selectRequestedBox(data, requestedBoxId);
 
   if (!box) {
+    setText("boxId", "-");
     setText("state", "CAJA NO ENCONTRADA");
     return;
   }
